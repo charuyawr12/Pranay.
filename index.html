@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Pranay ♡</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fce4ec; /* Perfect Pink Background */
+            --skin-color: #e9c46a; 
+            --flap-color: #ee964b;
+            --paper-color: #fffde7; 
+            --white-border: #ffffff;
+            --heart-red: #ff4d6d;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--bg-color);
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* 1. FIXED BACKGROUND: Balanced heart placement */
+        .static-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--heart-red);
+            font-size: 14px;
+            opacity: 0.8; /* Made them slightly bolder as requested */
+            filter: drop-shadow(0 0 2px rgba(0,0,0,0.1));
+        }
+
+        /* 2. FLOATING ANIMATION for the whole container */
+        .container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: mainFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes mainFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            width: 300px;
+            height: 200px;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-wrapper:active { transform: scale(0.95); }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background-color: #f4d35e; 
+            border: 2px solid var(--white-border);
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            z-index: 2;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        /* 3. SMOOTH OPENING FLAP */
+        .flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 100px solid var(--flap-color); 
+            transform-origin: top;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 4;
+        }
+
+        /* Heart Seal */
+        .heart-seal {
+            position: absolute;
+            top: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            font-size: 25px;
+            transition: 0.4s;
+        }
+
+        .by-charu {
+            position: absolute;
+            bottom: 8px;
+            right: 12px;
+            font-size: 9px;
+            color: rgba(255,255,255,0.95);
+            z-index: 5;
+            font-weight: 600;
+        }
+
+        /* 4. LETTER: Better texture and font */
+        .letter {
+            position: absolute;
+            bottom: 5px;
+            left: 10px;
+            width: 280px;
+            height: 190px; 
+            background: linear-gradient(to bottom, #fffde7, #fff9c4);
+            padding: 20px;
+            text-align: center;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1;
+            border-radius: 5px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.05);
+        }
+
+        .bouquet { font-size: 30px; margin-bottom: 5px; }
+        .letter h2 { font-size: 18px; color: #d63384; margin: 0; font-family: 'Poppins'; }
+        .letter p { 
+            font-size: 14px; 
+            color: #444; 
+            line-height: 1.4; 
+            margin-top: 10px; 
+            font-family: 'Dancing Script', cursive; 
+        }
+
+        /* OPEN STATE ANIMATIONS */
+        .envelope-wrapper.open .flap { 
+            transform: rotateX(180deg); 
+            z-index: 1; 
+        }
+
+        .envelope-wrapper.open .heart-seal { opacity: 0; transform: translateX(-50%) scale(0); }
+        
+        /* Small to Big Pop Animation for Letter */
+        .envelope-wrapper.open .letter { 
+            transform: translateY(-170px) scale(1.1); 
+            z-index: 5; 
+            opacity: 1; 
+            height: 280px;
+        }
+
+        /* 5. LOVE YOU: Small to Big Animation */
+        .love-text {
+            margin-top: 35px;
+            font-size: 24px;
+            color: var(--heart-red);
+            font-weight: bold;
+            opacity: 0;
+            transform: scale(0.5); /* Starts small */
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .show-love { 
+            opacity: 1 !important; 
+            transform: scale(1.2) !important; /* Ends bigger */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="static-hearts" id="heartContainer"></div>
+
+    <div class="container">
+        <div class="envelope-wrapper" id="wrapper">
+            <div class="flap"></div>
+            <div class="heart-seal">❤️</div>
+            <div class="letter">
+                <div class="bouquet">💐</div>
+                <h2>For Pranay ❤️</h2>
+                <p>
+                  So this is a love letter for you bcz mai dikhati ny but yes I do love you very much 
+Teko ny pta how much I'm happy to have you in my life . Tu bohot accha h bass maybe mai kabhi acchi nhi houngi tere liye . Yarrrrrrrrrrrrrrr 
+
+🥀sorry for all gali galoch Tu deserve bhi krta h bkl jo hai 
+Itni cringe harkat ajtak kisi ke liye ny ki but 💞chlo apke liye kr hi lete 
+
+😭 bass Tu jana mt baaki Or kya bolu ilyyyyy You are my best friend, my favorite person  I love you more than words can ever say!
+                </p>
+            </div>
+            <div class="envelope">
+                <div class="by-charu">By charu</div>
+            </div>
+        </div>
+        <div class="love-text" id="loveMessage">love you ❤️</div>
+    </div>
+
+    <script>
+        // Professional Grid-based Heart Placement (Less random/messy)
+        const container = document.getElementById('heartContainer');
+        const heartCount = 50;
+        for (let i = 0; i < heartCount; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = Math.random() * 100 + 'vh';
+            // Varied sizes for depth
+            heart.style.transform = `scale(${0.5 + Math.random()})`;
+            container.appendChild(heart);
+        }
+
+        const wrapper = document.getElementById('wrapper');
+        const loveMessage = document.getElementById('loveMessage');
+        let openCount = 0;
+
+        wrapper.addEventListener('click', () => {
+            wrapper.classList.toggle('open');
+            if(wrapper.classList.contains('open')) {
+                openCount++;
+                loveMessage.classList.remove('show-love');
+            } else if (openCount > 0) {
+                setTimeout(() => {
+                    loveMessage.classList.add('show-love');
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>
